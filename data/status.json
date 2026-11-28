@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-28T10:09:44Z",
+  "generated_at": "2026-11-28T18:48:04Z",
   "skstacks": {
     "repo": "smilinTux/skstacks",
     "latest_release": {
@@ -9,9 +9,9 @@
     "changelog_top_heading": "Unreleased (v2.26.38)",
     "open_pull_requests": 6,
     "ci_main": {
-      "workflow": "skred - self-hardening security scan",
-      "conclusion": "success",
-      "at": "2026-11-28T06:33:37Z"
+      "workflow": "framework tests",
+      "conclusion": null,
+      "at": "2026-11-28T18:46:38Z"
     }
   },
   "skpatch": {
@@ -21,7 +21,7 @@
     "ci_main": {
       "workflow": "skred: self-hardening security scan",
       "conclusion": "success",
-      "at": "2026-11-27T17:27:47Z"
+      "at": "2026-11-28T16:11:24Z"
     }
   },
   "skpatch_site": {
@@ -30,7 +30,7 @@
     "ci_main": {
       "workflow": "pages build and deployment",
       "conclusion": "success",
-      "at": "2026-11-27T16:47:44Z"
+      "at": "2026-11-28T15:39:23Z"
     }
   },
   "pinned_images": [
@@ -147,7 +147,7 @@
     {
       "service": "sknet",
       "tier": "optional",
-      "pinned_upstream": "Akvorado `2026.10.1`, Kafka `4.3.1`, ClickHouse `26.8`, Caddy `2.11.9` (tag-pinned)"
+      "pinned_upstream": "Akvorado `2026.10.1`, Kafka `4.3.2` (digest-pinned), ClickHouse `26.8`, Caddy `2.11.9` (tag-pinned)"
     },
     {
       "service": "skorch",
