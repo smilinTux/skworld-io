@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30T21:11:43Z",
+  "generated_at": "2026-12-01T10:39:18Z",
   "skstacks": {
     "repo": "smilinTux/skstacks",
     "latest_release": {
@@ -9,9 +9,9 @@
     "changelog_top_heading": "skstacks-v2.26.38 - 2026-11-29",
     "open_pull_requests": 4,
     "ci_main": {
-      "workflow": "skpatch patched images",
-      "conclusion": "failure",
-      "at": "2026-11-30T20:27:02Z"
+      "workflow": "skred - self-hardening security scan",
+      "conclusion": "success",
+      "at": "2026-11-30T23:15:51Z"
     }
   },
   "skpatch": {
