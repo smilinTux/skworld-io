@@ -35,6 +35,7 @@ LAYERS = [
  ("infra", "Infrastructure", "The machines, the pipes, and the discipline that keeps them honest.", [
    ("skstacks","SKStacks","AI-first sovereign infrastructure framework."),
    ("skpatch","SKPatch","Patch at AI speed. Every image pinned, every CVE tracked, critical fixes the same day."),
+   ("skbackup","SKBackup","Backups you can prove. Snapshots, encrypted offsite to buckets you own, and a monthly restore test that checks what comes back, hash for hash."),
    ("skgateway","SKGateway","Enterprise AI inference proxy. BlueCoat for AI."),
    ("skops","SKOps","Sovereign ITIL ops. We speak ITIL with receipts."),
    ("skharness","SKHarness","The autocode engine."),

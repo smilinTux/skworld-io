@@ -29,6 +29,7 @@ the whole, and leaving is always possible.
 02 Infrastructure
    skstacks.skworld.io   SKStacks, AI-first sovereign infrastructure framework
    skpatch.skworld.io    SKPatch, patch at AI speed, every image pinned, every CVE tracked
+   skbackup.skworld.io   SKBackup, backups you can prove: snapshots, encrypted offsite, monthly restore test
    skgateway.skworld.io  SKGateway, enterprise AI inference proxy
    skops.skworld.io      SKOps, sovereign ITIL ops
    skharness.skworld.io  SKHarness, the autocode engine
