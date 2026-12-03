@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Stake Your Estate: Self-Host Your Apps Behind One Locked Gate | SKWorld</title>
+<meta name="description" content="Put your apps, your files and your AI on a machine you own, behind one locked gate. SKStacks gives a single machine an HTTPS edge, CrowdSec, and single sign-on, and it is written so your AI agent can do the building. Open source.">
+<meta name="keywords" content="self-hosting, self-host apps, vibe coding deploy, host your own API, homelab security, Authentik, CrowdSec, Traefik, Cloudflare Tunnel, Tailscale, sovereign infrastructure, SKStacks, SKWorld">
+<link rel="canonical" href="https://skworld.io/estate/">
+
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://skworld.io/estate/">
+<meta property="og:title" content="Stake your estate. Vibe code the app, not the security.">
+<meta property="og:description" content="Your apps, your files and your AI on a machine you own, behind one locked gate. Built by your own AI agent. Open source.">
+<meta property="og:image" content="https://skworld.io/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:site_name" content="SKWorld">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@smilinTux">
+<meta name="twitter:title" content="Stake your estate. Vibe code the app, not the security.">
+<meta name="twitter:description" content="Your apps, your files and your AI on a machine you own, behind one locked gate. Built by your own AI agent.">
+<meta name="twitter:image" content="https://skworld.io/og-image.png">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%90%A7</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Public+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="estate.css">
+</head>
+<body>
+
+<header class="hero estate-hero">
+  <div class="inner">
+    <div class="topbar">
+      <span class="brand"><a href="../">&#128039; SKWORLD</a></span>
+      <nav class="topnav">
+        <a href="#blueprint">What you get</a>
+        <a href="#vibe">For vibe coders</a>
+        <a href="#prompt">The prompt</a>
+        <a href="#status">Honest status</a>
+        <a href="../#stack">The stack</a>
+        <a href="https://github.com/smilinTux/skstacks">GitHub &#8599;</a>
+      </nav>
+    </div>
+    <span class="eyebrow">SKStacks starter estate &middot; open source &middot; starts on one machine</span>
+    <h1>Stake your estate.</h1>
+    <p class="sub">The internet has landlords. You do not need one. Put your apps, your files and your AI on a machine you own, behind one locked gate, and let your AI agent do the building.</p>
+    <div class="cta">
+      <a class="btn primary" href="#prompt">Give your AI the prompt</a>
+      <a class="btn ghost" href="#blueprint">See what you get</a>
+    </div>
+  </div>
+</header>
+
+<div class="inner">
+
+  <section class="block" id="who">
+    <div class="kicker">Who this is for</div>
+    <h2>You do not need to be a sysadmin. You need an AI and a machine.</h2>
+    <div class="who">
+      <div class="pill">
+        <span class="pico">&#129302;</span>
+        <h3>You have an AI and an idea</h3>
+        <p>You have never run a server. Your agent can read a runbook, type the commands and explain each step before it takes it. You make the decisions. It does the plumbing.</p>
+      </div>
+      <div class="pill">
+        <span class="pico">&#9889;</span>
+        <h3>You vibe coded something real</h3>
+        <p>It works on localhost. Now it needs a real address, HTTPS, a login, and something standing between it and the bots. Your app moves in as it is. No rewrite.</p>
+      </div>
+      <div class="pill">
+        <span class="pico">&#127968;</span>
+        <h3>You are the family or office IT</h3>
+        <p>Photos, files, chat, backups. One sign-in for everyone, on hardware in your own closet, with no per-seat bill and nobody reading along.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="vibe">
+    <div class="kicker">For vibe coders</div>
+    <h2>Vibe code the app. Not the security.</h2>
+    <p class="lede">Your AI can write an app in an afternoon. Putting it on the internet is a different job, and it is the one that goes wrong. Scanners sweep every public address all day, so a new one gets its first probes fast. None of this is a coding problem, and your app should not have to solve it.</p>
+    <ul class="risks">
+      <li><strong>No login</strong>The demo worked, so it shipped. Anyone with the link is now an admin.</li>
+      <li><strong>The debug door</strong>An admin panel, a database port or a docs page left open to the world.</li>
+      <li><strong>Plain HTTP</strong>Passwords and API keys crossing the network in the clear.</li>
+      <li><strong>Your home address</strong>A forwarded router port that tells everyone where the machine lives.</li>
+    </ul>
+    <p class="lede">The estate solves these once, in front of everything you run, so every app you build after that inherits the same gate.</p>
+  </section>
+
+  <section class="block" id="blueprint">
+    <div class="kicker">The starter estate</div>
+    <h2>Four pieces in front. Your apps behind.</h2>
+    <p class="lede">This is the smallest setup we recommend. Every request from the internet walks this path before it reaches anything you wrote.</p>
+    <ol class="flow" aria-label="The path a request takes">
+      <li class="net"><span class="fname">Internet</span><span class="fwhat">visitors, and the bots</span></li>
+      <li><span class="fname">The door</span><span class="fwhat">outbound tunnel, no open ports</span></li>
+      <li><span class="fname">The edge</span><span class="fwhat">HTTPS, headers, rate limit</span></li>
+      <li><span class="fname">The shield</span><span class="fwhat">attackers banned</span></li>
+      <li><span class="fname">The gate</span><span class="fwhat">one sign-in</span></li>
+      <li class="you"><span class="fname">Your apps</span><span class="fwhat">only what got through</span></li>
+    </ol>
+    <div class="pieces">
+      <div class="piece">
+        <h3>The door</h3>
+        <span class="tech">Cloudflare Tunnel for public &middot; Tailscale for private</span>
+        <p>Your machine dials out. You forward no router ports and publish no home address. What the public should reach goes through the tunnel. What only you should reach, like admin screens and SSH, stays on a private network that only your own devices can join.</p>
+      </div>
+      <div class="piece">
+        <h3>The edge</h3>
+        <span class="tech">skfence &middot; Traefik</span>
+        <p>One front desk for every hostname. Real certificates from Let's Encrypt, strict browser security headers on every response, and a rate limit on every route, set once instead of per app.</p>
+      </div>
+      <div class="piece">
+        <h3>The shield</h3>
+        <span class="tech">sksec &middot; CrowdSec</span>
+        <p>Watches the edge and bans the addresses that attack it, before they reach your services. It can also draw on CrowdSec's community blocklist, so you start with what other servers have already seen.</p>
+      </div>
+      <div class="piece">
+        <h3>The gate</h3>
+        <span class="tech">sksso &middot; Authentik</span>
+        <p>One sign-in in front of everything, with passkeys and second factors. It starts closed: a fresh estate has a working, locked gate on its first deploy, and an app is public only when you say so.</p>
+      </div>
+      <div class="piece you">
+        <h3>Your app</h3>
+        <span class="tech">anything that listens on a port</span>
+        <p>The API your AI wrote, a dashboard, a bot. One route file gives it a real hostname, and it sits behind the door, the edge, the shield and the gate like everything else. It never has to learn about certificates or logins.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="prompt">
+    <div class="kicker">Your AI does the building</div>
+    <h2>Hand this to your agent.</h2>
+    <p class="lede">SKStacks is written to be operated by agents. The repository opens with an AGENTS.md that every agent reads first, whether that is Claude Code, Codex, Pi or Hermes. You bring the machine and the domain. The agent brings the patience.</p>
+    <div class="promptbox">
+      <div class="promptbar">
+        <span>Starter estate prompt</span>
+        <button class="copybtn" type="button" id="copy-prompt">Copy prompt</button>
+      </div>
+<pre id="prompt-text">You are helping me stake a small self-hosted "estate" with SKStacks.
+I am not a sysadmin. Explain each step in plain words before you run it, and ask me before anything that costs money, opens a port, or makes a service public.
+
+Read these first:
+1. https://github.com/smilinTux/skstacks (AGENTS.md, v1/README.md, docs/v1-service-catalog.md)
+2. https://github.com/smilinTux/skstacks-config-template (my private instance starts from this template)
+
+The goal, on ONE Linux machine that I own:
+- Docker in single-node Swarm mode
+- the Traefik edge (skfence), with Let's Encrypt certificates through Cloudflare DNS
+- CrowdSec at the edge (sksec)
+- Authentik single sign-on (sksso) in front of every app, closed by default
+- one app of mine behind all of it
+
+Before you start, ask me for: the domain I own, whether its DNS is on Cloudflare, and whether this machine sits at home behind a router or is a server with a public address. If it is at home, propose an outbound tunnel so I forward no ports, and keep admin access on a private network.
+
+Rules:
+- Pin the framework to a released tag.
+- Keep every secret in the vault files and never print one.
+- Change one service at a time and verify it before starting the next.
+- If the framework does not support something yet, tell me plainly instead of improvising around it.
+
+Finish by telling me: what is running, how I sign in, what is backed up and what is not, and what to do if this machine dies.</pre>
+    </div>
+    <ul class="need" aria-label="What you need">
+      <li><strong>A Linux machine that stays on</strong>An old laptop, a mini PC, or a small cloud server.</li>
+      <li><strong>A domain name</strong>A few dollars a year. Every service gets its own hostname under it.</li>
+      <li><strong>A free Cloudflare account</strong>The edge gets its certificates through Cloudflare DNS today.</li>
+      <li><strong>An AI agent that can run commands</strong>Claude Code, Codex, or one like them, on that machine.</li>
+    </ul>
+  </section>
+
+  <section class="block" id="status">
+    <div class="kicker">Honest status</div>
+    <h2>What ships today, what your agent does by hand, what is next.</h2>
+    <p class="lede">We would rather you know before you start. This is the state of the published framework, release <code>skstacks-v2.26.38</code>.</p>
+    <div class="status3">
+      <div class="scol">
+        <h3>Ships today</h3>
+        <ul>
+          <li>The edge: Traefik with Let's Encrypt, security headers and rate limiting</li>
+          <li>The shield: CrowdSec at the edge, tested on a single node</li>
+          <li>The gate: Authentik single sign-on, closed by default</li>
+          <li>A catalog of more than 35 services to add later</li>
+          <li>Images pinned to a version, never "latest", with a daily vulnerability scan and a secret scan on every change</li>
+          <li>A release is cut only after a full end-to-end run passes</li>
+          <li>A public template to start your own private estate from</li>
+        </ul>
+      </div>
+      <div class="scol hand">
+        <h3>By hand today (your agent can)</h3>
+        <ul>
+          <li>Install Docker and start the single-node Swarm</li>
+          <li>Fill in the inventory and the vault files from the template</li>
+          <li>Run the tunnel. The framework documents the settings for sitting behind one, and does not install it for you</li>
+          <li>Write the route file for your own app</li>
+          <li>Wire the gate into the single-machine edge. Out of the box the sign-in gate is set up on the high-availability edge</li>
+        </ul>
+      </div>
+      <div class="scol next">
+        <h3>What we are building next</h3>
+        <ul>
+          <li>A starter estate that stands up on one machine in one run</li>
+          <li>The door as a packaged piece, tunnel and private network included</li>
+          <li>An app template, so your own service moves in with one file</li>
+          <li>skwire, an installer you talk to</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="grow">
+    <div class="kicker">Then grow it</div>
+    <h2>The gate is the hard part. Everything after is a choice.</h2>
+    <p class="lede">Once the four pieces stand, each new service is one more room behind the same gate. Add one when you want it. Skip the rest.</p>
+    <ul class="grow">
+      <li><strong>Files and office</strong>skhub, Nextcloud with docs, chat and calls</li>
+      <li><strong>Photos</strong>skgallery, Immich for the family library</li>
+      <li><strong>Your code</strong>skgit, Forgejo with CI runners</li>
+      <li><strong>Backups</strong>skbackup, snapshots, offsite copies and a restore test</li>
+      <li><strong>Automation</strong>skorch and skflow, n8n and Windmill</li>
+      <li><strong>Watching it</strong>skpulse and skmon, uptime and metrics</li>
+      <li><strong>Memory for your AI</strong>skmem-pg, Postgres with vector search</li>
+      <li><strong>Private search</strong>skpeek, SearXNG with no tracking</li>
+    </ul>
+    <p class="lede" style="margin-top:1.4rem"><a href="https://github.com/smilinTux/skstacks/blob/main/docs/v1-service-catalog.md">Read the full service catalog &#8599;</a></p>
+  </section>
+
+  <section class="block" id="faq">
+    <div class="kicker">Questions</div>
+    <h2>Fair things to ask first.</h2>
+    <div class="faq">
+      <details>
+        <summary>Do I need to be technical?</summary>
+        <p>You need to be willing to read what your agent proposes and say yes or no. Underneath, this is real infrastructure: Docker Swarm and Ansible. The agent handles the syntax. You stay the owner of every decision.</p>
+      </details>
+      <details>
+        <summary>Is my home address exposed?</summary>
+        <p>Not with a tunnel. The connection goes outward from your machine, so your router stays closed and visitors see the tunnel's address, not yours.</p>
+      </details>
+      <details>
+        <summary>What does it cost?</summary>
+        <p>The software is free and open source under AGPL-3.0. You pay for a domain and the electricity, or for a small server if you would rather not run one at home.</p>
+      </details>
+      <details>
+        <summary>What if I want out?</summary>
+        <p>Everything is standard containers and plain files on your own disk. Stop the stack and keep the data. Nothing here is designed to hold you.</p>
+      </details>
+      <details>
+        <summary>Why not just use a hosting platform?</summary>
+        <p>Use one if it fits. The estate is for the things you want to keep: data that stays home, no per-seat pricing, and no platform between you and the people you built it for.</p>
+      </details>
+      <details>
+        <summary>Is this ready for real use?</summary>
+        <p>The framework runs the estates we operate ourselves, and every release passes a full end-to-end run before it gets a tag. The single-machine starter path is the youngest part. The status section above is the truth, and it changes as we ship.</p>
+      </details>
+    </div>
+  </section>
+
+  <section class="closing">
+    <h2>Claim your corner.</h2>
+    <p>Start with one machine and four pieces. Add a room when you need one. Leave whenever you like, and take everything with you.</p>
+    <div class="cta">
+      <a class="btn primary" href="https://github.com/smilinTux/skstacks-config-template">Start from the template &#8599;</a>
+      <a class="btn ghost" href="https://skstacks.skworld.io/">SKStacks</a>
+      <a class="btn ghost" href="../#spotlight-security">How the security is built</a>
+    </div>
+  </section>
+
+  <footer>
+    <p class="fmain">SKWorld is built in the open by <a href="https://github.com/smilinTux">smilinTux</a>. Sovereign infrastructure for people who would rather own than rent.</p>
+    <p class="fmeta"><a href="../">skworld.io</a> &middot; <a href="https://github.com/smilinTux/skstacks">github.com/smilinTux/skstacks</a> &middot; <a href="https://sksec.skworld.io/">sksec</a> &middot; SKStacks is AGPL-3.0</p>
+  </footer>
+
+</div>
+
+<script>
+(function(){
+  var btn = document.getElementById('copy-prompt');
+  var pre = document.getElementById('prompt-text');
+  if (!btn || !pre) { return; }
+  btn.addEventListener('click', function(){
+    var text = pre.textContent;
+    function done(){ btn.textContent = 'Copied'; setTimeout(function(){ btn.textContent = 'Copy prompt'; }, 1800); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function(){ select(); });
+    } else { select(); }
+    function select(){
+      var r = document.createRange(); r.selectNodeContents(pre);
+      var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+      btn.textContent = 'Selected, press Ctrl+C';
+    }
+  });
+})();
+</script>
+</body>
+</html>
