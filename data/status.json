@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-03T11:16:10Z",
+  "generated_at": "2026-12-04T07:46:47Z",
   "skstacks": {
     "repo": "smilinTux/skstacks",
     "latest_release": {
       "tag": "skstacks-v2.26.0",
       "published_at": "2026-10-05T12:31:09Z"
     },
-    "changelog_top_heading": "Unreleased",
-    "open_pull_requests": 6,
+    "changelog_top_heading": "Unreleased (v2.26.40)",
+    "open_pull_requests": 19,
     "ci_main": {
-      "workflow": "config-template-drift",
+      "workflow": "skred - self-hardening security scan",
       "conclusion": "success",
-      "at": "2026-12-03T10:07:58Z"
+      "at": "2026-12-04T07:23:44Z"
     }
   },
   "skpatch": {
@@ -52,7 +52,7 @@
     {
       "service": "sksec",
       "tier": "core",
-      "pinned_upstream": "crowdsec `v1.6.11` + bouncer `0.5.0`"
+      "pinned_upstream": "crowdsec `v1.6.11` + Traefik plugin `v1.8.2` (vendored; old bouncer `0.5.0` only in `forwardauth` mode)"
     },
     {
       "service": "skaegis",
