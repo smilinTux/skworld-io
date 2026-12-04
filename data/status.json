@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04T16:51:33Z",
+  "generated_at": "2026-12-04T23:45:58Z",
   "skstacks": {
     "repo": "smilinTux/skstacks",
     "latest_release": {
@@ -9,9 +9,9 @@
     "changelog_top_heading": "Unreleased (v2.26.40)",
     "open_pull_requests": 15,
     "ci_main": {
-      "workflow": "skpatch patched images",
+      "workflow": "framework tests",
       "conclusion": "success",
-      "at": "2026-12-04T16:17:25Z"
+      "at": "2026-12-04T23:18:31Z"
     }
   },
   "skpatch": {
@@ -60,6 +60,11 @@
       "pinned_upstream": "Wazuh `4.14.10` indexer + manager + dashboard (upstream, digest-pinned)"
     },
     {
+      "service": "skapp",
+      "tier": "optional",
+      "pinned_upstream": "your image, exact tag, digest recommended (the sample is `traefik/whoami v1.12.0`)"
+    },
+    {
       "service": "skboard",
       "tier": "optional",
       "pinned_upstream": "Vikunja `2.8.0`"
@@ -83,6 +88,11 @@
       "service": "skdesk",
       "tier": "optional",
       "pinned_upstream": "rustdesk-server (digest-pinned)"
+    },
+    {
+      "service": "skdoor",
+      "tier": "optional",
+      "pinned_upstream": "cloudflared `2026.11.2` (digest-pinned)"
     },
     {
       "service": "skflow",
@@ -118,6 +128,11 @@
       "service": "skhome",
       "tier": "optional",
       "pinned_upstream": "HomeCenter `3.3.0` app (upstream, digest-pinned)"
+    },
+    {
+      "service": "skhostfw",
+      "tier": "optional (host-level)",
+      "pinned_upstream": "nftables (host package)"
     },
     {
       "service": "skhub",
@@ -208,6 +223,11 @@
       "service": "sksync",
       "tier": "optional",
       "pinned_upstream": "Syncthing `2.0.13` (hardcoded)"
+    },
+    {
+      "service": "sktailnet",
+      "tier": "optional (host-level)",
+      "pinned_upstream": "Tailscale `1.104.7` (vendor apt package, held)"
     },
     {
       "service": "skvector",
