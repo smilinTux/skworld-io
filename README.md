@@ -28,6 +28,16 @@ The layer order carries meaning and should not be reshuffled alphabetically:
 the floor comes first and the soul comes last, which is the argument the site
 is making.
 
+## The estate page
+
+`estate/index.html` (styles in `estate/estate.css`, on top of `style.css`) is the
+entry point for newcomers: "Stake your estate". It pitches the starter estate
+(door, edge, shield, gate, your app), carries a prompt to hand to an AI agent,
+and keeps an **honest status** list of what the published SKStacks release
+ships, what is still done by hand, and what is next. That list must stay true:
+update it with each SKStacks release, and never move an item to "Ships today"
+before it is in a tagged release. The page is hand-written, not generated.
+
 ## Platform map
 
 The home page also carries a **platform map**: every SKStacks service, grouped

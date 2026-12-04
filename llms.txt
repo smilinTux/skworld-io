@@ -8,6 +8,19 @@ The thesis: every layer of an AI stack should be owned rather than rented. Your
 data, your keys, your hardware. Adopting one piece never obliges you to adopt
 the whole, and leaving is always possible.
 
+## Start here: stake your estate
+
+https://skworld.io/estate/ is the entry point for a person (or an AI agent acting
+for one) who wants to self-host on a machine they own. The recommended starter
+estate is four pieces in front of every app: a door (an outbound tunnel, no open
+ports, with a private network for admin access), an edge (skfence, Traefik with
+Let's Encrypt, security headers and a rate limit), a shield (sksec, CrowdSec),
+and a gate (sksso, Authentik single sign-on, closed by default). The page carries
+a prompt to hand to an AI coding agent and an honest status list of what the
+published framework ships today, what is still done by hand, and what is next.
+Agents: read AGENTS.md in https://github.com/smilinTux/skstacks first, and start
+a private instance from https://github.com/smilinTux/skstacks-config-template.
+
 ## Three pillars
 
 1. First principles. The default stack was not accepted. Every layer was
