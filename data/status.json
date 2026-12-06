@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-06T03:48:55Z",
+  "generated_at": "2026-12-06T13:12:35Z",
   "skstacks": {
     "repo": "smilinTux/skstacks",
     "latest_release": {
       "tag": "skstacks-v2.26.0",
       "published_at": "2026-10-05T12:31:09Z"
     },
-    "changelog_top_heading": "Unreleased (v2.26.40)",
-    "open_pull_requests": 17,
+    "changelog_top_heading": "Unreleased (v2.26.42)",
+    "open_pull_requests": 15,
     "ci_main": {
-      "workflow": "skred - self-hardening security scan",
+      "workflow": "framework tests",
       "conclusion": "success",
-      "at": "2026-12-06T00:18:09Z"
+      "at": "2026-12-06T12:14:06Z"
     }
   },
   "skpatch": {
