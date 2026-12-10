@@ -12,19 +12,19 @@ the whole, and leaving is always possible.
 
 https://skworld.io/estate/ is the entry point for a person (or an AI agent acting
 for one) who wants to self-host on a machine they own. The recommended starter
-estate is four pieces in front of every app: a door (an outbound tunnel, no open
-ports, with a private network for admin access), an edge (skfence, Traefik with
+estate is four pieces in front of every app: a door (a Cloudflare Tunnel with no open
+ports, your own Tailscale network, or a plain public address), an edge (skfence, Traefik with
 Let's Encrypt, security headers and a rate limit), a shield (sksec, CrowdSec),
 and a gate (sksso, Authentik single sign-on, closed by default). The page carries
 a prompt to hand to an AI coding agent that uses the real sk-estate commands
-(init, preflight, up, doctor, app, down), and an honest status list. Shipped: the
-sk-estate tool builds the estate on one machine in one run, with two clean lab runs
-from a blank OS (188 required checks, none failed, about 11 to 12.5 minutes) and an
-independent security review. Not yet proven: a run against a live Cloudflare zone,
-a run against real Tailscale, aarch64 and Debian 13 (accepted by the tool, not
-measured). It is a single node with no off-machine backup. Requirements: Ubuntu
-24.04 or Debian 13, at least 2 CPUs, 3 GiB RAM and 10 GiB free disk, 4 CPUs and 8 GiB
-recommended once apps are added.
+(init, preflight, up, doctor, status, app, down and reveal), and an honest status
+list. The sk-estate tool builds the estate on one machine in one run. It was tested
+in a lab on a development build before this release. Not yet proven: a run against
+a live Cloudflare zone, a run against real Tailscale, aarch64 and Debian 13
+(accepted by the tool, not measured). It is a single node with no off-machine
+backup. Requirements: Ubuntu 24.04 or Debian 13. At least 2 CPUs, 3 GiB of RAM and
+10 GiB free. Recommended 4 CPUs, 4 GiB of RAM (preflight warns below 3.5 GiB as the
+kernel reports it) and 20 GiB free, and 8 GiB of RAM once you add apps.
 Agents: read AGENTS.md in https://github.com/smilinTux/skstacks first (the section
 "Starter Estate: agent runbook"), then docs/starter-estate/QUICKSTART.md.
 
