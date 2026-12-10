@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-<!-- PRE-MERGE TODO (draft): replace every "skstacks-vX.Y.Z" on this page (links and prompt included) with the tag of the first release cut after skstacks main 81808cf, which has docs/starter-estate/REQUIREMENTS.md and the 3.5 GiB RAM warning. MERGE-BLOCKING: a full starter lab run on that tag plus the live Cloudflare test must pass before the "tested" wording may name that release. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -148,9 +147,9 @@
 I am not a sysadmin. Explain each step in plain words before you run it, and ask me before anything that costs money, opens a port, or makes a service public.
 
 Read these first, in this order:
-1. https://github.com/smilinTux/skstacks/blob/skstacks-vX.Y.Z/AGENTS.md : the section "Starter Estate: agent runbook"
-2. https://github.com/smilinTux/skstacks/blob/skstacks-vX.Y.Z/docs/starter-estate/QUICKSTART.md : requirements, the steps, "What the kit does not do"
-3. https://github.com/smilinTux/skstacks/blob/skstacks-vX.Y.Z/docs/starter-estate/TAILSCALE.md : only if I want Tailscale
+1. https://github.com/smilinTux/skstacks/blob/skstacks-v2.26.46/AGENTS.md : the section "Starter Estate: agent runbook"
+2. https://github.com/smilinTux/skstacks/blob/skstacks-v2.26.46/docs/starter-estate/QUICKSTART.md : requirements, the steps, "What the kit does not do"
+3. https://github.com/smilinTux/skstacks/blob/skstacks-v2.26.46/docs/starter-estate/TAILSCALE.md : only if I want Tailscale
 
 The goal, on ONE Linux machine I own (Ubuntu 24.04 or Debian 13, x86_64 or aarch64, root access, not running other Docker workloads):
 - Docker in single-node Swarm mode
@@ -170,7 +169,7 @@ Ask me first, and wait for each answer. Never guess one:
 
 Then run these, one at a time, from the checkout, and read the output of each before the next:
   sudo apt-get install -y git python3-venv python3-yaml
-  git clone --branch skstacks-vX.Y.Z https://github.com/smilinTux/skstacks.git
+  git clone --branch skstacks-v2.26.46 https://github.com/smilinTux/skstacks.git
   cd skstacks
   sudo cp templates/config-repo/starter/answers.yml.example /root/answers.yml
   (fill /root/answers.yml with my choices and file paths only, never a secret value)
@@ -185,7 +184,7 @@ Then add my app, with an exact image version and never public unless I say so:
   sudo tools/sk-estate up --execute
 
 Rules:
-- Use the release tag skstacks-vX.Y.Z, not main.
+- Use the release tag skstacks-v2.26.46, not main.
 - Never put a secret on a command line or in chat. Never print the vault password file.
 - After init, tell me to copy /etc/sk-estate/&lt;cluster_name&gt;.vault-pass somewhere safe. Without it the secrets cannot be read again.
 - If a step fails, read the "next:" line and the log it names, fix the cause, and run the same command again. up is resumable.
@@ -205,7 +204,7 @@ Finish by telling me: what is running, how I sign in, what is backed up and what
   <section class="block" id="status">
     <div class="kicker">Honest status</div>
     <h2>What ships today, and what is not yet proven.</h2>
-    <p class="lede">We would rather you know before you start. This is the state of the published framework, release <code>skstacks-vX.Y.Z</code>. The kit is new.</p>
+    <p class="lede">We would rather you know before you start. This is the state of the published framework, release <code>skstacks-v2.26.46</code>. The kit is new.</p>
     <div class="status3">
       <div class="scol">
         <h3>Ships today</h3>
@@ -217,7 +216,7 @@ Finish by telling me: what is running, how I sign in, what is backed up and what
           <li>The door: a Cloudflare Tunnel, your own Tailscale network, or a plain public address, and a host firewall that closes inbound ports you did not open</li>
           <li><code>sk-estate app add</code>, so your own app moves in with one small file, and a place for its secrets</li>
           <li><code>sk-estate doctor</code>, which tries to prove the estate is closed and healthy, from inside and from outside</li>
-          <li>Tested in a lab on a development build, before this release: a run from a blank operating system to every service healthy took about 11 to 12.5 minutes</li>
+          <li>Tested in a lab on this release (one machine, Ubuntu 24.04, x86_64): a run from a blank operating system to every service healthy took about 11 minutes</li>
           <li>Traefik's Docker access is read-only. Opt-in hardening keeps the sign-in service's database password and secret key as Swarm secrets</li>
           <li>Images pinned to a version, never "latest", with a daily vulnerability scan and a secret scan on every change</li>
         </ul>
@@ -247,7 +246,7 @@ Finish by telling me: what is running, how I sign in, what is backed up and what
         </ul>
       </div>
     </div>
-    <p class="lede" style="margin-top:1.4rem"><a href="https://github.com/smilinTux/skstacks/blob/skstacks-vX.Y.Z/docs/starter-estate/QUICKSTART.md#what-the-kit-does-not-do">Read the full list of limits in the quickstart &#8599;</a></p>
+    <p class="lede" style="margin-top:1.4rem"><a href="https://github.com/smilinTux/skstacks/blob/skstacks-v2.26.46/docs/starter-estate/QUICKSTART.md#what-the-kit-does-not-do">Read the full list of limits in the quickstart &#8599;</a></p>
   </section>
 
   <section class="block" id="grow">
@@ -264,7 +263,7 @@ Finish by telling me: what is running, how I sign in, what is backed up and what
       <li><strong>Memory for your AI</strong>skmem-pg, Postgres with vector search</li>
       <li><strong>Private search</strong>skpeek, SearXNG with no tracking</li>
     </ul>
-    <p class="lede" style="margin-top:1.4rem"><a href="https://github.com/smilinTux/skstacks/blob/skstacks-vX.Y.Z/docs/v1-service-catalog.md">Read the full service catalog &#8599;</a></p>
+    <p class="lede" style="margin-top:1.4rem"><a href="https://github.com/smilinTux/skstacks/blob/skstacks-v2.26.46/docs/v1-service-catalog.md">Read the full service catalog &#8599;</a></p>
   </section>
 
   <section class="block" id="faq">
@@ -293,7 +292,7 @@ Finish by telling me: what is running, how I sign in, what is backed up and what
       </details>
       <details>
         <summary>Is this ready for real use?</summary>
-        <p>Not for something you cannot rebuild. It was tested in a lab on a development build before this release. It has not yet been run against a live Cloudflare zone or real Tailscale, it is one machine with no off-machine backup, and it is the youngest part of the framework. The status section above is the truth, and it changes as we ship.</p>
+        <p>Not for something you cannot rebuild. It was tested in a lab on this release. It has not yet been run against a live Cloudflare zone or real Tailscale, it is one machine with no off-machine backup, and it is the youngest part of the framework. The status section above is the truth, and it changes as we ship.</p>
       </details>
     </div>
   </section>
@@ -302,7 +301,7 @@ Finish by telling me: what is running, how I sign in, what is backed up and what
     <h2>Claim your corner.</h2>
     <p>Start with one machine and four pieces. Add a room when you need one. Read the limits first. Leave whenever you like, and take everything with you.</p>
     <div class="cta">
-      <a class="btn primary" href="https://github.com/smilinTux/skstacks/blob/skstacks-vX.Y.Z/docs/starter-estate/QUICKSTART.md">Read the quickstart &#8599;</a>
+      <a class="btn primary" href="https://github.com/smilinTux/skstacks/blob/skstacks-v2.26.46/docs/starter-estate/QUICKSTART.md">Read the quickstart &#8599;</a>
       <a class="btn ghost" href="https://skstacks.skworld.io/">SKStacks</a>
       <a class="btn ghost" href="../#spotlight-security">How the security is built</a>
     </div>

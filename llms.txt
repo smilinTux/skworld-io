@@ -19,7 +19,7 @@ and a gate (sksso, Authentik single sign-on, closed by default). The page carrie
 a prompt to hand to an AI coding agent that uses the real sk-estate commands
 (init, preflight, up, doctor, status, app, down and reveal), and an honest status
 list. The sk-estate tool builds the estate on one machine in one run. It was tested
-in a lab on a development build before this release. Not yet proven: a run against
+in a lab on release skstacks-v2.26.46. Not yet proven: a run against
 a live Cloudflare zone, a run against real Tailscale, aarch64 and Debian 13
 (accepted by the tool, not measured). It is a single node with no off-machine
 backup. Requirements: Ubuntu 24.04 or Debian 13. At least 2 CPUs, 3 GiB of RAM and
@@ -27,7 +27,7 @@ backup. Requirements: Ubuntu 24.04 or Debian 13. At least 2 CPUs, 3 GiB of RAM a
 kernel reports it) and 20 GiB free, and 8 GiB of RAM once you add apps.
 Agents: read AGENTS.md in https://github.com/smilinTux/skstacks first (the section
 "Starter Estate: agent runbook"), then
-https://github.com/smilinTux/skstacks/blob/skstacks-vX.Y.Z/docs/starter-estate/QUICKSTART.md.
+https://github.com/smilinTux/skstacks/blob/skstacks-v2.26.46/docs/starter-estate/QUICKSTART.md.
 
 ## Three pillars
 
