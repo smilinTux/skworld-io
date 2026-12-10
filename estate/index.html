@@ -218,7 +218,7 @@ Finish by telling me: what is running, how I sign in, what is backed up and what
           <li><code>sk-estate app add</code>, so your own app moves in with one small file, and a place for its secrets</li>
           <li><code>sk-estate doctor</code>, which tries to prove the estate is closed and healthy, from inside and from outside</li>
           <li>Tested in a lab on a development build, before this release: a run from a blank operating system to every service healthy took about 11 to 12.5 minutes</li>
-          <li>Traefik's Docker access is read-only. Opt-in hardening keeps the sign-in service's secrets as Swarm secrets</li>
+          <li>Traefik's Docker access is read-only. Opt-in hardening keeps the sign-in service's database password and secret key as Swarm secrets</li>
           <li>Images pinned to a version, never "latest", with a daily vulnerability scan and a secret scan on every change</li>
         </ul>
       </div>

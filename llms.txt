@@ -26,7 +26,8 @@ backup. Requirements: Ubuntu 24.04 or Debian 13. At least 2 CPUs, 3 GiB of RAM a
 10 GiB free. Recommended 4 CPUs, 4 GiB of RAM (preflight warns below 3.5 GiB as the
 kernel reports it) and 20 GiB free, and 8 GiB of RAM once you add apps.
 Agents: read AGENTS.md in https://github.com/smilinTux/skstacks first (the section
-"Starter Estate: agent runbook"), then docs/starter-estate/QUICKSTART.md.
+"Starter Estate: agent runbook"), then
+https://github.com/smilinTux/skstacks/blob/skstacks-vX.Y.Z/docs/starter-estate/QUICKSTART.md.
 
 ## Three pillars
 
