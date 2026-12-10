@@ -243,6 +243,7 @@ Finish by telling me: what is running, how I sign in, what is backed up and what
           <li>Do not run it on a machine that already runs other Docker workloads. The tool does not check for them, so use a machine you can rebuild</li>
           <li>By default any container on the estate can reach another app's port directly, and the machine's own services, without passing the gate. Two opt-in settings close this: a network of its own for each container app, and a restricted bridge mode for services on the machine itself. A new estate does not turn them on</li>
           <li>The first admin's bootstrap password and token stay in the sign-in service's settings until you retire them after the first login. <code>doctor</code> warns until then</li>
+          <li>The sign-in service runs as host user 1000, the first account on a fresh Ubuntu install, and that account can read its secrets. Keep it as the trusted admin and run nothing untrusted as it. A dedicated user for the service is not built yet</li>
         </ul>
       </div>
     </div>
