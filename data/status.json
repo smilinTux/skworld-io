@@ -1,17 +1,17 @@
 {
-  "generated_at": "2026-12-10T23:57:05Z",
+  "generated_at": "2026-12-11T14:51:07Z",
   "skstacks": {
     "repo": "smilinTux/skstacks",
     "latest_release": {
       "tag": "skstacks-v2.26.0",
       "published_at": "2026-10-05T12:31:09Z"
     },
-    "changelog_top_heading": "Unreleased",
-    "open_pull_requests": 32,
+    "changelog_top_heading": "skstacks-v2.26.47 - 2026-12-11",
+    "open_pull_requests": 22,
     "ci_main": {
-      "workflow": "framework tests",
-      "conclusion": null,
-      "at": "2026-12-10T23:55:08Z"
+      "workflow": "skred - self-hardening security scan",
+      "conclusion": "success",
+      "at": "2026-12-11T05:33:38Z"
     }
   },
   "skpatch": {
@@ -21,7 +21,7 @@
     "ci_main": {
       "workflow": "skred: self-hardening security scan",
       "conclusion": "success",
-      "at": "2026-12-09T22:27:19Z"
+      "at": "2026-12-11T00:11:27Z"
     }
   },
   "skpatch_site": {
@@ -52,7 +52,7 @@
     {
       "service": "sksec",
       "tier": "core",
-      "pinned_upstream": "crowdsec `v1.6.11` + Traefik plugin `v1.8.2` (vendored; old bouncer `0.5.0` only in `forwardauth` mode)"
+      "pinned_upstream": "crowdsec `v1.8.3` + Traefik plugin `v1.8.2` (vendored; old bouncer `0.5.0` only in `forwardauth` mode)"
     },
     {
       "service": "skaegis",
@@ -72,17 +72,17 @@
     {
       "service": "skbom",
       "tier": "optional",
-      "pinned_upstream": "Dependency-Track `4.14.7` apiserver + frontend, Postgres `17.7` (all digest-pinned)"
+      "pinned_upstream": "Dependency-Track `4.14.8` apiserver + frontend, Postgres `18.7` (all digest-pinned)"
     },
     {
       "service": "skbook",
       "tier": "optional",
-      "pinned_upstream": "BookStack `v26.09-ls285`, MariaDB `10.11`"
+      "pinned_upstream": "BookStack `v26.09-ls285`, MariaDB `12.3.3`"
     },
     {
       "service": "skdash",
       "tier": "optional",
-      "pinned_upstream": "Dashy `4.7.10`"
+      "pinned_upstream": "Dashy `4.9.19`"
     },
     {
       "service": "skdesk",
@@ -97,7 +97,7 @@
     {
       "service": "skflow",
       "tier": "optional",
-      "pinned_upstream": "Windmill `1.882.0` + Postgres `17.12` (digest-pinned)"
+      "pinned_upstream": "Windmill `1.882.0` + Postgres `18.7` (digest-pinned)"
     },
     {
       "service": "skform",
@@ -112,7 +112,7 @@
     {
       "service": "skgit",
       "tier": "optional",
-      "pinned_upstream": "Forgejo `17.0.2`, runner `11.1.2`"
+      "pinned_upstream": "Forgejo `17.0.2`, runner `13.2.1`"
     },
     {
       "service": "skgraph",
@@ -137,12 +137,12 @@
     {
       "service": "skhub",
       "tier": "optional",
-      "pinned_upstream": "Nextcloud `31.0.14`, MariaDB `10.11.7`"
+      "pinned_upstream": "Nextcloud `35.0.2`, MariaDB `12.3.3`"
     },
     {
       "service": "skmail",
       "tier": "optional",
-      "pinned_upstream": "docker-mailserver `16.0.1`"
+      "pinned_upstream": "docker-mailserver `17.0.0`"
     },
     {
       "service": "skmem-pg",
@@ -182,7 +182,7 @@
     {
       "service": "skpeek",
       "tier": "optional",
-      "pinned_upstream": "SearXNG (digest-pinned) + Valkey `8-alpine`"
+      "pinned_upstream": "SearXNG (digest-pinned) + Valkey `9.1.3-alpine`"
     },
     {
       "service": "skport",
@@ -192,12 +192,12 @@
     {
       "service": "skpods",
       "tier": "optional",
-      "pinned_upstream": "instance-built engine image (official Nextcloud + Solid app, digest-pinned), Postgres `17.7`, Redis `8.10.3`"
+      "pinned_upstream": "instance-built engine image (official Nextcloud + Solid app, digest-pinned), Postgres `18.7`, Redis `8.10.3`"
     },
     {
       "service": "skpulse",
       "tier": "optional",
-      "pinned_upstream": "Uptime Kuma `2.5.5`"
+      "pinned_upstream": "Uptime Kuma `2.5.12`"
     },
     {
       "service": "skreg",
@@ -217,12 +217,12 @@
     {
       "service": "skstor",
       "tier": "optional",
-      "pinned_upstream": "Garage `v2.4.1` (digest-pinned)"
+      "pinned_upstream": "Garage `v2.5.0` (digest-pinned)"
     },
     {
       "service": "sksync",
       "tier": "optional",
-      "pinned_upstream": "Syncthing `2.0.13` (hardcoded)"
+      "pinned_upstream": "Syncthing `2.1.7` (digest-pinned, `SYNCTHING_VERSION`)"
     },
     {
       "service": "sktailnet",
