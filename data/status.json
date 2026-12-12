@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-11T14:51:07Z",
+  "generated_at": "2026-12-12T07:35:29Z",
   "skstacks": {
     "repo": "smilinTux/skstacks",
     "latest_release": {
@@ -11,7 +11,7 @@
     "ci_main": {
       "workflow": "skred - self-hardening security scan",
       "conclusion": "success",
-      "at": "2026-12-11T05:33:38Z"
+      "at": "2026-12-12T05:32:38Z"
     }
   },
   "skpatch": {
@@ -21,7 +21,7 @@
     "ci_main": {
       "workflow": "skred: self-hardening security scan",
       "conclusion": "success",
-      "at": "2026-12-11T00:11:27Z"
+      "at": "2026-12-12T00:31:01Z"
     }
   },
   "skpatch_site": {
@@ -30,7 +30,7 @@
     "ci_main": {
       "workflow": "pages build and deployment",
       "conclusion": "success",
-      "at": "2026-12-10T23:01:47Z"
+      "at": "2026-12-11T23:41:41Z"
     }
   },
   "pinned_images": [
