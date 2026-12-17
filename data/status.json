@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T14:09:58Z",
+  "generated_at": "2026-12-17T19:39:29Z",
   "skstacks": {
     "repo": "smilinTux/skstacks",
     "latest_release": {
@@ -7,11 +7,11 @@
       "published_at": "2026-10-05T12:31:09Z"
     },
     "changelog_top_heading": "Unreleased",
-    "open_pull_requests": 24,
+    "open_pull_requests": 25,
     "ci_main": {
       "workflow": "skpatch patched images",
       "conclusion": "success",
-      "at": "2026-12-16T18:13:08Z"
+      "at": "2026-12-17T14:32:15Z"
     }
   },
   "skpatch": {
@@ -21,7 +21,7 @@
     "ci_main": {
       "workflow": "skred: self-hardening security scan",
       "conclusion": "success",
-      "at": "2026-12-16T17:57:35Z"
+      "at": "2026-12-17T14:22:11Z"
     }
   },
   "skpatch_site": {
