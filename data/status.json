@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T16:44:32Z",
+  "generated_at": "2026-12-18T21:02:37Z",
   "skstacks": {
     "repo": "smilinTux/skstacks",
     "latest_release": {
@@ -7,11 +7,11 @@
       "published_at": "2026-10-05T12:31:09Z"
     },
     "changelog_top_heading": "Unreleased",
-    "open_pull_requests": 26,
+    "open_pull_requests": 22,
     "ci_main": {
       "workflow": "config-template-drift",
       "conclusion": "failure",
-      "at": "2026-12-18T16:16:29Z"
+      "at": "2026-12-18T19:48:10Z"
     }
   },
   "skpatch": {
