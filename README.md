@@ -98,6 +98,7 @@ robots.txt      crawler policy, AI crawlers explicitly welcomed
 llms.txt        machine-readable summary of the whole ecosystem
 og-image.svg    social card source
 og-image.png    social card, 1200x630
+estate/og-image.svg, estate/og-image.png   social card for /estate/
 diagrams/       the platform map: Archify JSON source + rendered HTML
 data/status.json  live SKStacks/SKPatch snapshot, refreshed hourly by status.yml
 tools/collect_status.py  the script that builds data/status.json (also run by status.yml)

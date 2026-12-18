@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <rect width="1200" height="630" fill="#14171c"/>
+  <rect x="0" y="0" width="1200" height="7" fill="#d4541f"/>
+  <text x="80" y="112" font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="19" letter-spacing="4" fill="#d4541f">SKSTACKS STARTER ESTATE &#183; ONE MACHINE &#183; OPEN SOURCE</text>
+  <text x="80" y="236" font-family="Bricolage Grotesque, DejaVu Sans, sans-serif" font-size="88" font-weight="800" fill="#f6f3ee">Stake your estate.</text>
+  <text x="80" y="318" font-family="Public Sans, DejaVu Sans, sans-serif" font-size="34" fill="#f6f3ee">Vibe code the app. Not the security.</text>
+  <text x="80" y="372" font-family="Public Sans, DejaVu Sans, sans-serif" font-size="25" fill="#9aa4b0">Your apps, files and AI on a machine you own, behind one locked gate.</text>
+  <line x1="80" y1="428" x2="1120" y2="428" stroke="#252d37" stroke-width="1"/>
+  <g font-family="JetBrains Mono, DejaVu Sans Mono, monospace" font-size="18" text-anchor="middle">
+    <rect x="80" y="456" width="150" height="52" rx="8" fill="none" stroke="#767f8b" stroke-dasharray="5 4"/>
+    <text x="155" y="488" fill="#9aa4b0">internet</text>
+    <text x="256" y="488" fill="#d4541f" font-size="22">&#8594;</text>
+    <rect x="282" y="456" width="150" height="52" rx="8" fill="#1c2128" stroke="#252d37"/>
+    <text x="357" y="488" fill="#f6f3ee">door</text>
+    <text x="458" y="488" fill="#d4541f" font-size="22">&#8594;</text>
+    <rect x="484" y="456" width="150" height="52" rx="8" fill="#1c2128" stroke="#252d37"/>
+    <text x="559" y="488" fill="#f6f3ee">edge</text>
+    <text x="660" y="488" fill="#d4541f" font-size="22">&#8594;</text>
+    <rect x="686" y="456" width="150" height="52" rx="8" fill="#1c2128" stroke="#252d37"/>
+    <text x="761" y="488" fill="#f6f3ee">shield</text>
+    <text x="862" y="488" fill="#d4541f" font-size="22">&#8594;</text>
+    <rect x="888" y="456" width="110" height="52" rx="8" fill="#1c2128" stroke="#252d37"/>
+    <text x="943" y="488" fill="#f6f3ee">gate</text>
+    <text x="1024" y="488" fill="#d4541f" font-size="22">&#8594;</text>
+    <rect x="1050" y="456" width="70" height="52" rx="8" fill="#d4541f" fill-opacity=".18" stroke="#d4541f"/>
+    <text x="1085" y="488" fill="#f6f3ee">app</text>
+  </g>
+  <text x="80" y="580" font-family="Bricolage Grotesque, DejaVu Sans, sans-serif" font-size="30" font-weight="800" fill="#d4541f">&#128039; SKWORLD.IO/ESTATE</text>
+</svg>

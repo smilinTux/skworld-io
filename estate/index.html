@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Stake Your Estate: Self-Host Your Apps Behind One Locked Gate | SKWorld</title>
-<meta name="description" content="Put your apps, your files and your AI on a machine you own, behind one locked gate. SKStacks gives a single machine an HTTPS edge, CrowdSec, and single sign-on, and it is written so your AI agent can do the building. Open source.">
+<meta name="description" content="Put your apps, your files and your AI on a machine you own, behind one locked gate. SKStacks gives a single machine an HTTPS edge, CrowdSec and single sign-on with one command-line tool, and it is written so your AI agent can do the building. Open source, single node, and honest about what is not proven yet.">
 <meta name="keywords" content="self-hosting, self-host apps, vibe coding deploy, host your own API, homelab security, Authentik, CrowdSec, Traefik, Cloudflare Tunnel, Tailscale, sovereign infrastructure, SKStacks, SKWorld">
 <link rel="canonical" href="https://skworld.io/estate/">
 
@@ -12,16 +12,17 @@
 <meta property="og:url" content="https://skworld.io/estate/">
 <meta property="og:title" content="Stake your estate. Vibe code the app, not the security.">
 <meta property="og:description" content="Your apps, your files and your AI on a machine you own, behind one locked gate. Built by your own AI agent. Open source.">
-<meta property="og:image" content="https://skworld.io/og-image.png">
+<meta property="og:image" content="https://skworld.io/estate/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Stake your estate. Vibe code the app, not the security. One machine, one locked gate.">
 <meta property="og:site_name" content="SKWorld">
 
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@smilinTux">
 <meta name="twitter:title" content="Stake your estate. Vibe code the app, not the security.">
 <meta name="twitter:description" content="Your apps, your files and your AI on a machine you own, behind one locked gate. Built by your own AI agent.">
-<meta name="twitter:image" content="https://skworld.io/og-image.png">
+<meta name="twitter:image" content="https://skworld.io/estate/og-image.png">
 
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>%F0%9F%90%A7</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -123,12 +124,12 @@
       <div class="piece">
         <h3>The gate</h3>
         <span class="tech">sksso &middot; Authentik</span>
-        <p>One sign-in in front of everything, with passkeys and second factors. It starts closed: a fresh estate has a working, locked gate on its first deploy, and an app is public only when you say so.</p>
+        <p>One sign-in in front of everything, and Authentik can do passkeys and second factors, though the kit does not set those up for you. It starts closed: a fresh estate has a working, locked gate on its first deploy, and an app is public only when you say so.</p>
       </div>
       <div class="piece you">
         <h3>Your app</h3>
         <span class="tech">anything that listens on a port</span>
-        <p>The API your AI wrote, a dashboard, a bot. One route file gives it a real hostname, and it sits behind the door, the edge, the shield and the gate like everything else. It never has to learn about certificates or logins.</p>
+        <p>The API your AI wrote, a dashboard, a bot. One small app file, written by <code>sk-estate app add</code>, gives it a real hostname, and it sits behind the door, the edge, the shield and the gate like everything else. It never has to learn about certificates or logins.</p>
       </div>
     </div>
   </section>
@@ -136,81 +137,117 @@
   <section class="block" id="prompt">
     <div class="kicker">Your AI does the building</div>
     <h2>Hand this to your agent.</h2>
-    <p class="lede">SKStacks is written to be operated by agents. The repository opens with an AGENTS.md that every agent reads first, whether that is Claude Code, Codex, Pi or Hermes. You bring the machine and the domain. The agent brings the patience.</p>
+    <p class="lede">SKStacks is written to be operated by agents. The repository opens with an AGENTS.md that every agent reads first, whether that is Claude Code, Codex, Pi or Hermes, and it has a runbook for exactly this job. The commands in the prompt are the real ones from the quickstart. You bring the machine, the domain and the account tokens. The agent brings the patience.</p>
     <div class="promptbox">
       <div class="promptbar">
         <span>Starter estate prompt</span>
         <button class="copybtn" type="button" id="copy-prompt">Copy prompt</button>
       </div>
-<pre id="prompt-text">You are helping me stake a small self-hosted "estate" with SKStacks.
+<pre id="prompt-text">You are helping me stake a small self-hosted "estate" with SKStacks, using its sk-estate tool.
 I am not a sysadmin. Explain each step in plain words before you run it, and ask me before anything that costs money, opens a port, or makes a service public.
 
-Read these first:
-1. https://github.com/smilinTux/skstacks (AGENTS.md, v1/README.md, docs/v1-service-catalog.md)
-2. https://github.com/smilinTux/skstacks-config-template (my private instance starts from this template)
+Read these first, in this order:
+1. https://github.com/smilinTux/skstacks/blob/skstacks-v2.26.46/AGENTS.md : the section "Starter Estate: agent runbook"
+2. https://github.com/smilinTux/skstacks/blob/skstacks-v2.26.46/docs/starter-estate/QUICKSTART.md : requirements, the steps, "What the kit does not do"
+3. https://github.com/smilinTux/skstacks/blob/skstacks-v2.26.46/docs/starter-estate/TAILSCALE.md : only if I want Tailscale
 
-The goal, on ONE Linux machine that I own:
+The goal, on ONE Linux machine I own (Ubuntu 24.04 or Debian 13, x86_64 or aarch64, root access, not running other Docker workloads):
 - Docker in single-node Swarm mode
-- the Traefik edge (skfence), with Let's Encrypt certificates through Cloudflare DNS
+- the Traefik edge (skfence) with Let's Encrypt certificates through Cloudflare DNS
 - CrowdSec at the edge (sksec)
 - Authentik single sign-on (sksso) in front of every app, closed by default
+- the door: a Cloudflare Tunnel, my own Tailscale network, or a plain public address
 - one app of mine behind all of it
 
-Before you start, ask me for: the domain I own, whether its DNS is on Cloudflare, and whether this machine sits at home behind a router or is a server with a public address. If it is at home, propose an outbound tunnel so I forward no ports, and keep admin access on a private network.
+Ask me first, and wait for each answer. Never guess one:
+- the domain, which must be a Cloudflare zone I control and use for nothing else
+- the profile: tunnel (internet through Cloudflare, no open ports), tailnet (only my Tailscale devices) or direct (a public address)
+- two different Cloudflare API tokens and, if used, a Tailscale auth key. I create them and put each in a file only root can read, at a hidden prompt. Never ask me for one in chat and never print one.
+- two email addresses, one for certificate notices and one for the first admin login
+- how you are connected to the machine, before the firewall step
+- that the machine meets the requirements in the quickstart (at least 2 CPUs, 3 GiB of RAM and 10 GiB free. Recommended: 4 CPUs, 4 GiB of RAM (preflight warns below 3.5 GiB as the kernel reports it) and 20 GiB free, and 8 GiB of RAM once I add apps)
+
+Then run these, one at a time, from the checkout, and read the output of each before the next:
+  sudo apt-get install -y git python3-venv python3-yaml
+  git clone --branch skstacks-v2.26.46 https://github.com/smilinTux/skstacks.git
+  cd skstacks
+  sudo cp templates/config-repo/starter/answers.yml.example /root/answers.yml
+  (fill /root/answers.yml with my choices and file paths only, never a secret value)
+  sudo tools/sk-estate init --answers /root/answers.yml
+  sudo tools/sk-estate preflight
+  sudo tools/sk-estate up
+  sudo tools/sk-estate up --execute
+  sudo tools/sk-estate doctor
+  sudo tools/sk-estate status
+Then add my app, with an exact image version and never public unless I say so:
+  sudo tools/sk-estate app add NAME --image IMAGE:VERSION@sha256:DIGEST --port PORT --visibility sso --health /healthz
+  sudo tools/sk-estate up --execute
 
 Rules:
-- Pin the framework to a released tag.
-- Keep every secret in the vault files and never print one.
-- Change one service at a time and verify it before starting the next.
+- Use the release tag skstacks-v2.26.46, not main.
+- Never put a secret on a command line or in chat. Never print the vault password file.
+- After init, tell me to copy /etc/sk-estate/&lt;cluster_name&gt;.vault-pass somewhere safe. Without it the secrets cannot be read again.
+- If a step fails, read the "next:" line and the log it names, fix the cause, and run the same command again. up is resumable.
 - If the framework does not support something yet, tell me plainly instead of improvising around it.
 
-Finish by telling me: what is running, how I sign in, what is backed up and what is not, and what to do if this machine dies.</pre>
+Finish by telling me: what is running, how I sign in, what is backed up and what is not (nothing leaves the machine), where the vault password file is, and what to do if this machine dies.</pre>
     </div>
     <ul class="need" aria-label="What you need">
-      <li><strong>A Linux machine that stays on</strong>An old laptop, a mini PC, or a small cloud server.</li>
-      <li><strong>A domain name</strong>A few dollars a year. Every service gets its own hostname under it.</li>
-      <li><strong>A free Cloudflare account</strong>The edge gets its certificates through Cloudflare DNS today.</li>
+      <li><strong>A Linux machine that stays on</strong>Ubuntu 24.04 or Debian 13, with root access. At least 2 CPUs, 3 GiB of RAM and 10 GiB free. Recommended: 4 CPUs, 4 GiB of RAM (preflight warns below 3.5 GiB as the kernel reports it) and 20 GiB free, and 8 GiB of RAM once you add apps. An old laptop, a mini PC or a small cloud server.</li>
+      <li><strong>A domain on Cloudflare</strong>A free Cloudflare account is enough. The edge proves its certificates through Cloudflare DNS, so the domain's zone has to be there. Use a domain for the estate alone.</li>
+      <li><strong>Two Cloudflare API tokens</strong>You create them, and you put each in a file only root can read. Your agent never needs to see them.</li>
+      <li><strong>A Tailscale account, if you want one</strong>Needed for private apps and for a tailnet-only estate. A step-by-step guide to the auth key is in the repo.</li>
       <li><strong>An AI agent that can run commands</strong>Claude Code, Codex, or one like them, on that machine.</li>
     </ul>
   </section>
 
   <section class="block" id="status">
     <div class="kicker">Honest status</div>
-    <h2>What ships today, what your agent does by hand, what is next.</h2>
-    <p class="lede">We would rather you know before you start. This is the state of the published framework, release <code>skstacks-v2.26.38</code>.</p>
+    <h2>What ships today, and what is not yet proven.</h2>
+    <p class="lede">We would rather you know before you start. This is the state of the published framework, release <code>skstacks-v2.26.46</code>. The kit is new.</p>
     <div class="status3">
       <div class="scol">
         <h3>Ships today</h3>
         <ul>
-          <li>The edge: Traefik with Let's Encrypt, security headers and rate limiting</li>
-          <li>The shield: CrowdSec at the edge, tested on a single node</li>
-          <li>The gate: Authentik single sign-on, closed by default</li>
-          <li>A catalog of more than 35 services to add later</li>
+          <li><code>sk-estate</code>, one command-line tool with <code>init</code>, <code>preflight</code>, <code>up</code>, <code>doctor</code>, <code>status</code>, <code>app</code>, <code>down</code> and <code>reveal</code>, that builds the estate on one machine in one run</li>
+          <li>The edge: Traefik with Let's Encrypt, security headers and a rate limit</li>
+          <li>The shield: CrowdSec at the edge</li>
+          <li>The gate: Authentik single sign-on, closed by default, with a sample app behind it</li>
+          <li>The door: a Cloudflare Tunnel, your own Tailscale network, or a plain public address, and a host firewall that closes inbound ports you did not open</li>
+          <li><code>sk-estate app add</code>, so your own app moves in with one small file, and a place for its secrets</li>
+          <li><code>sk-estate doctor</code>, which tries to prove the estate is closed and healthy, from inside and from outside</li>
+          <li>Tested in a lab on this release (one machine, Ubuntu 24.04, x86_64): a run from a blank operating system to every service healthy took about 11 minutes</li>
+          <li>Traefik's Docker access is read-only. Opt-in hardening keeps the sign-in service's database password and secret key as Swarm secrets</li>
           <li>Images pinned to a version, never "latest", with a daily vulnerability scan and a secret scan on every change</li>
-          <li>A release is cut only after a full end-to-end run passes</li>
-          <li>A public template to start your own private estate from</li>
         </ul>
       </div>
       <div class="scol hand">
-        <h3>By hand today (your agent can)</h3>
+        <h3>Not yet proven</h3>
         <ul>
-          <li>Install Docker and start the single-node Swarm</li>
-          <li>Fill in the inventory and the vault files from the template</li>
-          <li>Run the tunnel. The framework documents the settings for sitting behind one, and does not install it for you</li>
-          <li>Write the route file for your own app</li>
-          <li>Wire the gate into the single-machine edge. Out of the box the sign-in gate is set up on the high-availability edge</li>
+          <li>A run against a live Cloudflare zone. The lab used stand-ins for the tunnel connector and for Cloudflare, so the real thing has not been recorded</li>
+          <li>A run against real Tailscale. The lab used a self-hosted Tailscale-compatible server</li>
+          <li>The real Cloudflare connector's footprint. The lab used a stand-in</li>
+          <li>Machines other than the one we measured: Ubuntu 24.04 on x86_64 is measured. The tool accepts <code>aarch64</code> and Debian 13, but we have not measured them</li>
+          <li>Machines below 4 CPUs or 5.8 GiB of RAM. The minimums are guard rails with headroom, not measured machines</li>
+          <li>Behaviour across Docker upgrades. A full reboot was recorded, with one known issue in the CrowdSec ban check</li>
+          <li>Growth over days and weeks, <code>down</code> followed by <code>up</code> again, and resuming an <code>up</code> that was killed halfway</li>
         </ul>
       </div>
       <div class="scol next">
-        <h3>What we are building next</h3>
+        <h3>What the kit does not do</h3>
         <ul>
-          <li>A starter estate that stands up on one machine in one run</li>
-          <li>The door as a packaged piece, tunnel and private network included</li>
-          <li>An app template, so your own service moves in with one file</li>
-          <li>skwire, an installer you talk to</li>
+          <li>One machine. There is no high availability, and a reboot or a Docker upgrade is downtime</li>
+          <li>Backups. Nothing leaves the machine, so back up the data, the instance directory and the vault password file yourself</li>
+          <li>In the tunnel setup, Cloudflare sees your traffic, and its free plan limits request bodies to 100 MB and origin responses to 100 seconds</li>
+          <li>The sign-in gate lets in the admin group only. Access for other people to one app is not built yet</li>
+          <li>Do not run it on a machine that already runs other Docker workloads. The tool does not check for them, so use a machine you can rebuild</li>
+          <li>By default any container on the estate can reach another app's port directly, and the machine's own services, without passing the gate. Two opt-in settings close this: a network of its own for each container app, and a restricted bridge mode for services on the machine itself. A new estate does not turn them on</li>
+          <li>The first admin's bootstrap password and token stay in the sign-in service's settings until you retire them after the first login. <code>doctor</code> warns until then</li>
+          <li>The sign-in server and its worker run as host user 1000, the first account on a fresh Ubuntu install, and that account can read their secrets. Keep it as the trusted admin and run nothing untrusted as it. A dedicated user for them is not built yet</li>
         </ul>
       </div>
     </div>
+    <p class="lede" style="margin-top:1.4rem"><a href="https://github.com/smilinTux/skstacks/blob/skstacks-v2.26.46/docs/starter-estate/QUICKSTART.md#what-the-kit-does-not-do">Read the full list of limits in the quickstart &#8599;</a></p>
   </section>
 
   <section class="block" id="grow">
@@ -227,7 +264,7 @@ Finish by telling me: what is running, how I sign in, what is backed up and what
       <li><strong>Memory for your AI</strong>skmem-pg, Postgres with vector search</li>
       <li><strong>Private search</strong>skpeek, SearXNG with no tracking</li>
     </ul>
-    <p class="lede" style="margin-top:1.4rem"><a href="https://github.com/smilinTux/skstacks/blob/main/docs/v1-service-catalog.md">Read the full service catalog &#8599;</a></p>
+    <p class="lede" style="margin-top:1.4rem"><a href="https://github.com/smilinTux/skstacks/blob/skstacks-v2.26.46/docs/v1-service-catalog.md">Read the full service catalog &#8599;</a></p>
   </section>
 
   <section class="block" id="faq">
@@ -244,7 +281,7 @@ Finish by telling me: what is running, how I sign in, what is backed up and what
       </details>
       <details>
         <summary>What does it cost?</summary>
-        <p>The software is free and open source under AGPL-3.0. You pay for a domain and the electricity, or for a small server if you would rather not run one at home.</p>
+        <p>The software is free and open source under AGPL-3.0. You pay for a domain and the electricity, or for a small server if you would rather not run one at home. Cloudflare has a free plan that is enough. Tailscale is optional, and its free plan is for non-commercial use only.</p>
       </details>
       <details>
         <summary>What if I want out?</summary>
@@ -256,16 +293,16 @@ Finish by telling me: what is running, how I sign in, what is backed up and what
       </details>
       <details>
         <summary>Is this ready for real use?</summary>
-        <p>The framework runs the estates we operate ourselves, and every release passes a full end-to-end run before it gets a tag. The single-machine starter path is the youngest part. The status section above is the truth, and it changes as we ship.</p>
+        <p>Not for something you cannot rebuild. It was tested in a lab on this release. It has not yet been run against a live Cloudflare zone or real Tailscale, it is one machine with no off-machine backup, and it is the youngest part of the framework. The status section above is the truth, and it changes as we ship.</p>
       </details>
     </div>
   </section>
 
   <section class="closing">
     <h2>Claim your corner.</h2>
-    <p>Start with one machine and four pieces. Add a room when you need one. Leave whenever you like, and take everything with you.</p>
+    <p>Start with one machine and four pieces. Add a room when you need one. Read the limits first. Leave whenever you like, and take everything with you.</p>
     <div class="cta">
-      <a class="btn primary" href="https://github.com/smilinTux/skstacks-config-template">Start from the template &#8599;</a>
+      <a class="btn primary" href="https://github.com/smilinTux/skstacks/blob/skstacks-v2.26.46/docs/starter-estate/QUICKSTART.md">Read the quickstart &#8599;</a>
       <a class="btn ghost" href="https://skstacks.skworld.io/">SKStacks</a>
       <a class="btn ghost" href="../#spotlight-security">How the security is built</a>
     </div>
