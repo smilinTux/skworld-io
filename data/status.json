@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-17T23:29:53Z",
+  "generated_at": "2026-12-18T05:01:16Z",
   "skstacks": {
     "repo": "smilinTux/skstacks",
     "latest_release": {
@@ -7,11 +7,11 @@
       "published_at": "2026-10-05T12:31:09Z"
     },
     "changelog_top_heading": "Unreleased",
-    "open_pull_requests": 23,
+    "open_pull_requests": 24,
     "ci_main": {
-      "workflow": "Publish to PyPI",
+      "workflow": "skred - self-hardening security scan",
       "conclusion": "success",
-      "at": "2026-12-17T22:39:13Z"
+      "at": "2026-12-18T03:46:45Z"
     }
   },
   "skpatch": {
