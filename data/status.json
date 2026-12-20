@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T04:43:26Z",
+  "generated_at": "2026-12-20T10:42:49Z",
   "skstacks": {
     "repo": "smilinTux/skstacks",
     "latest_release": {
@@ -7,11 +7,11 @@
       "published_at": "2026-10-05T12:31:09Z"
     },
     "changelog_top_heading": "Unreleased",
-    "open_pull_requests": 22,
+    "open_pull_requests": 46,
     "ci_main": {
-      "workflow": "framework tests",
+      "workflow": "skpatch patched images",
       "conclusion": null,
-      "at": "2026-12-20T04:28:52Z"
+      "at": "2026-12-20T09:45:20Z"
     }
   },
   "skpatch": {
@@ -37,12 +37,12 @@
     {
       "service": "skfence",
       "tier": "core",
-      "pinned_upstream": "Traefik `v3.7.19`"
+      "pinned_upstream": "Traefik `v3.7.23`"
     },
     {
       "service": "skfenceha",
       "tier": "core",
-      "pinned_upstream": "Traefik `v3.7.19`"
+      "pinned_upstream": "Traefik `v3.7.23`"
     },
     {
       "service": "skha",
@@ -57,7 +57,7 @@
     {
       "service": "skaegis",
       "tier": "optional",
-      "pinned_upstream": "Wazuh `4.14.10` indexer + manager + dashboard (upstream, digest-pinned)"
+      "pinned_upstream": "Wazuh `4.14.11` indexer + manager + dashboard (upstream, digest-pinned)"
     },
     {
       "service": "skapp",
@@ -92,7 +92,7 @@
     {
       "service": "skdoor",
       "tier": "optional",
-      "pinned_upstream": "cloudflared `2026.11.2` (digest-pinned)"
+      "pinned_upstream": "cloudflared `2026.12.2` (digest-pinned)"
     },
     {
       "service": "skflow",
@@ -112,7 +112,7 @@
     {
       "service": "skgit",
       "tier": "optional",
-      "pinned_upstream": "Forgejo `17.0.2`, runner `13.2.1`"
+      "pinned_upstream": "Forgejo `17.0.4`, runner `13.2.1`"
     },
     {
       "service": "skgraph",
@@ -157,7 +157,7 @@
     {
       "service": "skmon",
       "tier": "optional",
-      "pinned_upstream": "VictoriaMetrics `v1.155.0`, Grafana Alloy `v1.21.3`, Loki `3.7.10`, Grafana `13.3.1`, Alertmanager `v0.35.0` (all digest-pinned, `pins.yml`)"
+      "pinned_upstream": "VictoriaMetrics `v1.157.0`, Grafana Alloy `v1.21.3`, Loki `3.7.10`, Grafana `13.3.1`, Alertmanager `v0.35.0` (all digest-pinned, `pins.yml`)"
     },
     {
       "service": "sknet",
@@ -187,7 +187,7 @@
     {
       "service": "skport",
       "tier": "optional",
-      "pinned_upstream": "Portainer CE `2.45.4`"
+      "pinned_upstream": "Portainer CE `2.45.6`"
     },
     {
       "service": "skpods",
