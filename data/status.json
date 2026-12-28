@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-28T05:57:07Z",
+  "generated_at": "2026-12-28T16:17:35Z",
   "skstacks": {
     "repo": "smilinTux/skstacks",
     "latest_release": {
@@ -7,11 +7,11 @@
       "published_at": "2026-10-05T12:31:09Z"
     },
     "changelog_top_heading": "Unreleased",
-    "open_pull_requests": 30,
+    "open_pull_requests": 22,
     "ci_main": {
-      "workflow": "skpatch patched images",
+      "workflow": "image availability canary",
       "conclusion": "success",
-      "at": "2026-12-27T14:44:07Z"
+      "at": "2026-12-28T16:00:17Z"
     }
   },
   "skpatch": {
@@ -67,7 +67,7 @@
     {
       "service": "skboard",
       "tier": "optional",
-      "pinned_upstream": "Vikunja `2.8.0`"
+      "pinned_upstream": "Vikunja `2.9.1`"
     },
     {
       "service": "skbom",
@@ -82,7 +82,7 @@
     {
       "service": "skdash",
       "tier": "optional",
-      "pinned_upstream": "Dashy `4.10.4`"
+      "pinned_upstream": "Dashy `4.10.10`"
     },
     {
       "service": "skdesk",
@@ -152,12 +152,12 @@
     {
       "service": "skmesh",
       "tier": "optional",
-      "pinned_upstream": "netbird `0.85.2` (mgmt/signal/relay), dashboard `v2.102.1`"
+      "pinned_upstream": "netbird `0.85.2` (mgmt/signal/relay), dashboard `v2.103.1`"
     },
     {
       "service": "skmon",
       "tier": "optional",
-      "pinned_upstream": "VictoriaMetrics `v1.157.0`, Grafana Alloy `v1.21.3`, Loki `3.7.11`, Grafana `13.3.2`, Alertmanager `v0.35.1` (all digest-pinned, `pins.yml`)"
+      "pinned_upstream": "VictoriaMetrics `v1.158.0`, Grafana Alloy `v1.21.3`, Loki `3.7.11`, Grafana `13.4.0`, Alertmanager `v0.35.1` (all digest-pinned, `pins.yml`)"
     },
     {
       "service": "sknet",
