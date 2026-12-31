@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T16:15:17Z",
+  "generated_at": "2026-12-31T22:35:53Z",
   "skstacks": {
     "repo": "smilinTux/skstacks",
     "latest_release": {
@@ -9,9 +9,9 @@
     "changelog_top_heading": "Unreleased",
     "open_pull_requests": 21,
     "ci_main": {
-      "workflow": "skpatch patched images",
+      "workflow": "framework tests",
       "conclusion": "success",
-      "at": "2026-12-31T15:36:41Z"
+      "at": "2026-12-31T21:28:06Z"
     }
   },
   "skpatch": {
@@ -127,7 +127,7 @@
     {
       "service": "skhome",
       "tier": "optional",
-      "pinned_upstream": "HomeCenter `3.3.0` app (upstream, digest-pinned)"
+      "pinned_upstream": "HomeCenter `3.4.1` app (upstream, digest-pinned)"
     },
     {
       "service": "skhostfw",
